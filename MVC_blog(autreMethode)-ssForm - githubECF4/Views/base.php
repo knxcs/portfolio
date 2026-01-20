@@ -28,6 +28,10 @@
                         <li class="nav-item">
                             <a class="nav-link active" aria-current="page" href="index.php">Accueil</a>
                         </li>
+                        <!-- Ajout d'un lien vers la page views/contact/index.php -->
+                        <li class="nav-item">
+                            <a href="index.php?controller=contact&action=index">Contact</a>
+                        </li>
                         <li class="nav-item">
                             <a class="nav-link" href="index.php?controller=creation&action=index">Mes créations</a>
                         </li>

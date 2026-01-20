@@ -1,0 +1,6 @@
+Ajout d'une page contact
+- Creation d'un fichier Views/contact/index.php
+- Modification de Views/base.php pour ajouter un lien vers la page contact.php dans la barre de navigation
+- Contenu de Views/contact/index.php : un formulaire simple avec des champs pour le nom, l'email et le message, ainsi qu'un bouton d'envoi.
+- Ajout du controller ContactController.php pour gérer l'affichage de la page de contact et le traitement des soumissions de formulaire (si nécessaire)
+- Formulaire pour le moment non fonctionnel (pas de traitement des données)
