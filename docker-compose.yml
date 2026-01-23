@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  # Service pour le portfolio PHP
+  portfolio:
+    # Construction de l'image depuis le Dockerfile
+    build: .
+    # Mapping du port 8080 vers le port 80 du conteneur
+    ports:
+      - "8080:80"
+    # Nom du conteneur
+    container_name: ecf-portfolio

@@ -1,0 +1,74 @@
+Ajout d'une page contact
+- Creation d'un fichier Views/contact/index.php
+- Modification de Views/base.php pour ajouter un lien vers la page contact.php dans la barre de navigation
+- Contenu de Views/contact/index.php : un formulaire simple avec des champs pour le nom, l'email et le message, ainsi qu'un bouton d'envoi.
+- Ajout du controller ContactController.php pour gérer l'affichage de la page de contact et le traitement des soumissions de formulaire (si nécessaire)
+- Formulaire pour le moment non fonctionnel (pas de traitement des données)
+
+
+Cloner le projet : git clone https://github.com/olivierCEFII/portfolio.git
+cd portfolio 
+
+Construire l'image docker : docker build -t ecf-portfolio .
+Lancer le conteneur : docker run -d -p 8080:80 --name ecf-portfolio ecf-
+
+------------------------------------
+Pré-requis :
+- Avoir Docker et Docker Compose installés sur votre machine.
+- Avoir Git installé sur votre machine.
+
+1. Cloner le projet : 
+git clone https://github.com/olivierCEFII/portfolio.git
+- Se positionner dans le répertoire du projet :
+cd portfolio
+- Basculer sur la branche de la page contact :
+git checkout page-contact
+
+2. Configuration Docker : 
+
+- Créer un fichier Dockerfile à la racine du projet avec le contenu suivant :
+
+FROM php:8.2-apache
+COPY . /var/www/html/
+RUN a2enmod rewrite
+RUN docker-php-ext-install pdo pdo_mysql mysqli
+RUN chown -R www-data:www-data /var/www/html
+EXPOSE 80
+
+- Créer un fichier docker-compose.yml à la racine du projet avec le contenu suivant :
+version: '3.8'
+services:
+  portfolio:
+    build: .
+    ports:
+      - "8080:80"
+    container_name: ecf-portfolio
+
+3. Lancer le conteneur Docker :
+- Dans le terminal, exécuter la commande suivante pour lancer le conteneur :
+
+docker compose build
+docker compose up -d
+docker compose ps
+
+4. Accéder à l'application :
+- Ouvrir un navigateur web et accéder à l'URL suivante : http://localhost:8080
+
+5. Déploiement Docker hub :
+- Se connecter à Docker Hub depuis le terminal :
+docker login
+- Taguer l'image locale avec le nom de votre dépôt Docker Hub :
+docker tag ecf-portfolio your_dockerhub_username/ecf-portfolio:latest 
+- Pousser l'image vers Docker Hub : 
+docker push your_dockerhub_username/ecf-portfolio:latest
+
+
+6. Déploiement sur GitHub :
+- Ajouter tous les fichiers au dépôt :
+git add . 
+- Faire un commit avec un message descriptif :
+git commit -m "Ajout de la page contact et configuration Docker"
+- Pousser les modifications vers le dépôt distant sur la branche principale :
+git push -u origin main
+
+
